@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnci Premium | 2. Elde 1inci</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--zemin:#160d08;--kutu:#24160d;--turuncu:#ff7a14;--isik:#ffd27a;--yazi:#fff6ea}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--zemin);color:var(--yazi);font-family:Montserrat,Arial,sans-serif}
+.giris{display:flex;justify-content:center;background:radial-gradient(circle,#5a3518,var(--zemin) 70%)}
+.vitrin{position:relative;width:min(100%,520px)}
+.vitrin img,.afis img{display:block;width:100%}
+.dugmeler{position:absolute;left:10%;right:10%;bottom:11%;display:grid;gap:12px}
+.dugme{display:block;text-align:center;padding:14px;border-radius:40px;border:2px solid var(--turuncu);color:var(--yazi);background:#160d08e6;font-weight:700;text-decoration:none;box-shadow:0 0 18px #ff7a1488}
+.dugme.dolu{background:var(--turuncu);color:var(--zemin)}
+section{max-width:1100px;margin:auto;padding:56px 18px}
+h2{text-align:center;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900;margin-bottom:24px}
+.filtre{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+button{font:700 .9rem Montserrat,Arial,sans-serif;padding:9px 16px;border-radius:30px;border:1px solid var(--turuncu);background:none;color:var(--yazi);cursor:pointer}
+button[aria-pressed="true"]{background:var(--turuncu);color:var(--zemin)}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.urun{background:var(--kutu);border:2px solid var(--turuncu);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 14px #ff7a1455;font-size:.85rem}
+.urun h3{font-size:1rem}
+.renk{color:var(--isik);font-weight:700}
+.urun a{margin-top:auto;text-align:center;background:var(--turuncu);color:var(--zemin);font-weight:700;border-radius:20px;padding:8px;text-decoration:none}
+.afis{max-width:540px}
+.taksit{text-align:center;font-size:clamp(1.3rem,5vw,2rem);font-weight:900;color:var(--isik);border-block:2px solid var(--turuncu);padding:28px 16px}
+footer{text-align:center;padding:40px 18px;display:grid;gap:14px;justify-content:center}
+.ust{position:sticky;top:0;z-index:5;display:flex;justify-content:center;padding:6px;background:#160d08f2;border-bottom:2px solid var(--turuncu)}
+.ust img,footer img{height:72px;margin:auto}
+section{scroll-margin-top:86px}
+</style>
+</head>
+<body>
+
+<a class="ust" href="#"><img src="logo.png" alt="İnci Premium"></a>
+
+<header class="giris">
+  <div class="vitrin">
+    <img src="incipremium_yeni_logo.png" alt="İnci Premium mağaza vitrini">
+    <nav class="dugmeler">
+      <a class="dugme dolu" href="#telefonlar">Telefonları incele</a>
+      <a class="dugme wa" href="#">Instagram'dan yaz</a>
+    </nav>
+  </div>
+</header>
+
+<section id="telefonlar">
+  <h2>2. Elde 1inci</h2>
+  <div class="filtre" id="filtre"></div>
+  <div class="liste" id="liste"></div>
+</section>
+
+<p class="taksit">Peşin fiyatına taksit</p>
+
+<section class="afis">
+  <h2>Güncel afişimiz</h2>
+  <img src="inci_premium_temiz.png" alt="İnci Premium ikinci el iPhone afişi">
+</section>
+
+<footer id="iletisim">
+  <img src="logo.png" alt="İnci Premium">
+  <a class="dugme wa" href="#">Instagram'dan yaz</a>
+</footer>
+
+<script>
+// INSTAGRAM KULLANICI ADINIZI YAZIN (@ olmadan)
+const INSTAGRAM = "kullaniciadiniz";
+
+// Model, renk, hafıza, pil %, garanti (ay; 0 = dolmuş), kozmetik
+const urunler = [
+["17 Pro Max","Silver",256,90,12,"10/10"],
+["17 Pro","Abis Mavi",256,91,10,"10/10"],
+["17 Pro","Abis Mavi",256,90,12,"10/10"],
+["17","Mavi",256,97,15,"10/10"],
+["17","Beyaz",256,92,13,"10/10"],
+["15 Pro","Siyah Titanyum",512,100,0,"10/7"],
+["15 Pro","Siyah Titanyum",256,83,0,"10/10"],
+["14 Pro Max","Siyah",256,85,0,"10/10"],
+["14 Pro Max","Gold",128,100,0,"10/9"],
+["14 Pro Max","Derin Mor",128,83,0,"10/10"],
+["16 Plus","Beyaz",256,87,2,"10/10"],
+["15","Siyah",128,99,18,"10/10"],
+["15","Siyah",128,88,13,"10/10"],
+["14","Lila",256,83,0,"10/10"],
+["13","Beyaz",128,87,8,"10/10"],
+["13","Beyaz",128,86,0,"10/8"],
+["12","Beyaz",128,80,0,"10/8"],
+["11","Siyah",128,75,0,"10/10"],
+["11","Kırmızı",64,71,0,"10/8"],
+["11","Siyah",64,70,0,"10/10"]
+];
+
+// Android'de doğrudan uygulamayı açar; uygulama yoksa tarayıcıya döner
+const web = `https://ig.me/m/${INSTAGRAM}`;
+const wa = () => /Android/i.test(navigator.userAgent)
+  ? `intent://ig.me/m/${INSTAGRAM}#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=${encodeURIComponent(web)};end`
+  : web;
+document.querySelectorAll(".wa").forEach(a => a.href = wa());
+
+function goster(seri){
+  document.getElementById("liste").innerHTML = urunler
+    .filter(u => seri === "Tümü" || u[0].startsWith(seri))
+    .map(([model,renk,gb,pil,garanti,koz]) => `
+      <article class="urun">
+        <h3>iPhone ${model}</h3>
+        <span class="renk">${renk}</span>
+        <span>${gb} GB</span>
+        <span>Pil %${pil}</span>
+        <span>${garanti ? garanti + " ay garanti" : "Garanti süresi dolmuş"}</span>
+        <span>Kozmetik ${koz}</span>
+        <a href="${wa()}" data-mesaj="Merhaba, iPhone ${model} ${renk} ${gb} GB (Pil %${pil}) için bilgi almak istiyorum.">Fiyat sor</a>
+      </article>`).join("");
+  document.querySelectorAll("#filtre button").forEach(b => b.setAttribute("aria-pressed", b.dataset.seri === seri));
+}
+
+["Tümü","17","16","15","14","13","12","11"].forEach(s => {
+  const b = document.createElement("button");
+  b.textContent = s === "Tümü" ? s : "iPhone " + s;
+  b.dataset.seri = s;
+  b.onclick = () => goster(s);
+  document.getElementById("filtre").appendChild(b);
+});
+goster("Tümü");
+
+// Instagram hazır mesaj kabul etmediği için mesaj panoya kopyalanır
+document.getElementById("liste").addEventListener("click", e => {
+  const a = e.target.closest("a[data-mesaj]");
+  if (!a || !navigator.clipboard) return;
+  navigator.clipboard.writeText(a.dataset.mesaj).catch(() => {});
+  a.textContent = "Kopyalandı, yapıştırın";
+});
+</script>
+</body>
+</html>
